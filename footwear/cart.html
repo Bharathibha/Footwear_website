@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cart - WalkFree</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+body{
+    font-family:Arial, sans-serif;
+    margin:0;
+    padding:18px;
+    background:#fff
+}
+.header{
+    display:flex;
+    align-items:center;
+    gap:12px
+}
+.cart-list{
+    max-width:1000px;
+    margin-top:18px;
+    display:grid;
+    gap:12px
+}
+.cart-card{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    border:1px solid #eee;
+    padding:12px;
+    border-radius:8px
+}
+.cart-card img{
+    width:90px;
+    height:90px;
+    object-fit:contain
+}
+.qty-controls{
+    display:flex;
+    gap:6px;
+    align-items:center
+}
+.btn{
+    padding:8px 12px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer
+}
+.btn-primary{
+    background:#8000ff;
+    color:#fff
+}
+.summary{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="Men.html">&larr; Back to shop</a>
+  <h2>Your Cart</h2>
+</div>
+
+<div id="cart" class="cart-list"></div>
+
+<div class="summary" id="summary"></div>
+
+<button id="orderNow" class="btn btn-primary" style="display:none">Order Now</button>
+
+<script>
+const CART_KEY='walkfree_cart_v1';
+
+function read(key){
+  try{ return JSON.parse(localStorage.getItem(key)||'[]'); }
+  catch(e){ return []; }
+}
+function write(key,data){
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function render(){
+  const cart = read(CART_KEY);
+  const container = document.getElementById('cart');
+  const summary = document.getElementById('summary');
+  const orderBtn = document.getElementById('orderNow');
+
+  container.innerHTML='';
+  summary.innerHTML='';
+
+  if(cart.length===0){
+    container.innerHTML='<p>Your cart is empty.</p>';
+    orderBtn.style.display='none';
+    return;
+  }
+
+  let total=0;
+
+  cart.forEach((item,index)=>{
+    const el = document.createElement('div');
+    el.className='cart-card';
+
+    el.innerHTML=`
+      <img src="${item.imgSrc || 'pictures/placeholder.png'}"/>
+      <div>
+        <strong>${item.name}</strong>
+        <div>Size: ${item.size}</div>
+        <div>₹${item.price} each</div>
+      </div>
+      <div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <div class="qty-controls">
+          <button class="btn dec">-</button>
+          <div class="qty">${item.qty}</div>
+          <button class="btn inc">+</button>
+        </div>
+        <button class="btn remove">Remove</button>
+      </div>
+    `;
+
+    // ✅ PLUS
+    el.querySelector('.inc').onclick=()=>{
+      cart[index].qty += 1;
+      write(CART_KEY,cart);
+      render();
+    };
+
+    // ✅ MINUS
+    el.querySelector('.dec').onclick=()=>{
+      if(cart[index].qty>1){
+        cart[index].qty -= 1;
+      }else{
+        cart.splice(index,1);
+      }
+      write(CART_KEY,cart);
+      render();
+    };
+
+    // ✅ REMOVE
+    el.querySelector('.remove').onclick=()=>{
+      cart.splice(index,1);
+      write(CART_KEY,cart);
+      render();
+    };
+
+    container.appendChild(el);
+    total += item.price * item.qty;
+  });
+
+  summary.innerHTML = `<h3>Total: ₹${total}</h3>`;
+  orderBtn.style.display='block';
+}
+
+document.getElementById('orderNow').onclick=()=>{
+  const cart = read(CART_KEY);
+  if(cart.length===0) return;
+
+  let msg='Order placed:\n';
+  cart.forEach(i=>msg+=`${i.name} (${i.size}) x ${i.qty}\n`);
+  alert(msg);
+
+  write(CART_KEY,[]);
+  render();
+};
+
+render();
+</script>
+
+</body>
+</html>

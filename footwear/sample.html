@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>WalkFree - Men</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="Men.css" />
+</head>
+<style>
+    
+/* BASIC LAYOUT */
+:root{
+  --accent:#8000ff;
+  --accent-dark:#7203b7;
+}
+*{
+  box-sizing:border-box;
+  font-family: 'Lucida Sans', Arial, sans-serif;
+}
+body{
+  margin:0;
+  background:#fff;
+  color:#222}
+
+/* NAVBAR */
+.main-navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  background:linear-gradient(90deg,#2d1d43,#4c118f,#321a48);
+  color:#fff;
+  padding:15px 18px;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+}
+.navbar-content{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px
+}
+.brand-name a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:1.5rem
+}
+.left-section{
+  display:flex;
+  align-items:center;
+  gap:10px
+}
+.dropdowns{
+  display:flex;
+  gap:14px;
+}
+.dropdown-topic{
+  color:#fff;
+  font-weight:600;
+  cursor:pointer
+}
+.dropdown-items{
+  display:none;
+  position:absolute;
+  background:#fff;
+  color:#000;
+  border-radius:6px;
+  padding:25px;
+  box-shadow:0 6px 18px rgba(0,0,0,.12)
+}
+.dropdown{
+  position:relative
+}
+.dropdown.open .dropdown-items{
+  display:block;
+}
+.dropdown-items a{
+  text-decoration: none;
+}
+.dropdown-items{
+  display:none;
+}  
+
+/* RIGHT ICONS */
+.right-icons{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  position:relative
+}
+.icon{
+  color:#fff;
+  cursor:pointer;
+  position:relative;
+  padding:6px
+}
+.icon .fa{
+  font-size:18px
+}
+.search-input{
+  position:absolute;
+  top:36px;
+  left:0;
+  width:180px;
+  padding:6px;
+  border-radius:6px;
+  border:none;
+  transform-origin:left;
+  transform:scaleX(0);
+  opacity:0;
+  transition:all .25s
+}
+.search-icon:hover .search-input{
+  transform:scaleX(1);
+  opacity:1
+}
+.cart-count-badge{
+  position:absolute;
+  top:2px;
+  right:2px;
+  background:#ff3b3b;
+  color:#fff;
+  border-radius:50%;
+  width:18px;
+  height:18px;
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* PAGE CONTENT */
+.container{
+  max-width:1200px;
+  margin:100px auto 70px;
+  padding:0 18px;
+}
+.section{
+  margin-bottom:60px
+}
+.section .hero{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  background:#fff;
+  padding:8px;
+  border-radius:8px
+}
+.section h2{
+  color:var(--accent);
+  margin:14px 0 6px;
+  font-size:28px
+}
+.section .hero img{
+  width:100%;
+  max-height:200px;
+  object-fit:cover;
+  border-radius:8px
+
+}
+
+/* PRODUCTS GRID */
+.section3-product-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:22px;
+  margin-top:18px;
+}
+.section3-product-card{
+  background:#fff;
+  border-radius:10px;
+  border:1px solid #eee;
+  padding:10px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .18s, box-shadow .18s;
+}
+.section3-product-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 24px rgba(0,0,0,.08)
+}
+.section3-wishlist{
+  position:absolute;
+  top:12px;
+  right:12px;
+  font-size:20px;
+  cursor:pointer;
+  color:#666;
+  user-select:none
+}
+.section3-wishlist.active{
+  color:red
+}
+.section3-product-card img{
+  width:100%;
+  height:180px;
+  object-fit:contain;
+  display:block;
+  margin-bottom:8px
+}
+.section3-price{
+  font-weight:700;
+  margin-bottom:8px
+}
+.section3-sizes{
+  margin-bottom:10px
+}
+.section3-sizes .size-option{
+  display:inline-block;
+  padding:6px 8px;
+  border-radius:6px;
+  border:1px solid #ddd;
+  margin-right:6px;
+  cursor:pointer;
+  font-size:14px
+}
+.section3-sizes .size-option.size-selected{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent)
+}
+.section3-add-cart{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:8px;
+  background:var(--accent);
+  color:#fff;
+  text-decoration:none;
+  text-align:center;
+  width:100%
+}
+.section3-add-cart:hover{
+  background:var(--accent-dark)
+}
+
+    /* footer  */
+      .footer-container {
+      background-color:rgb(239, 239, 239);
+      padding: 50px 10%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .footer-container h4 {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .footer-container ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-container ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-container ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-container ul li a:hover {
+      color:rgb(181, 101, 218);
+    }
+
+    .footer-connect p {
+      font-size: 14px;
+      margin: 6px 0;
+    }
+ 
+    .footer-subscribe p {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .footer-subscribe-box {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #333;
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+
+    .footer-subscribe-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 8px;
+      font-size: 14px;
+      background: transparent;
+    }
+
+    .footer-subscribe-box button {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-social-icons a {
+      margin-right: 12px;
+      font-size: 20px;
+      color: #333;
+      transition: color 0.3s ease;
+    }
+
+    .footer-social-icons a:hover {
+      color: rgb(207, 113, 250);
+    }
+
+    @media(max-width: 768px) {
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+/* SMALL SCREEN ADJUSTS */
+@media(max-width:768px){
+  .dropdowns{
+    display:flex;
+    gap: 14px;
+  }
+  .brand-name a{
+    font-size:1.15rem
+  }
+  .search-input{
+    left:auto;
+    right:0
+  }
+  .section3-product-card img{
+    height:150px
+  }
+}
+
+.badge-mini{
+  display:inline-block;
+  padding:4px 8px;
+  background:#eee;
+  border-radius:8px;
+  font-size:13px
+}
+
+</style>
+<body>
+
+<!-- NAV -->
+<section class="main-navbar">
+  <div class="navbar-content">
+    <div class="left-section">
+        <div class="dropdown">
+          <div class="dropdown-topic">Men</div>
+          <div class="dropdown-items">
+            <a href="#men_formals">Formal</a><br>
+            <a href="#men_casuals">Casuals</a><br>
+            <a href="#men_sports">Sports</a><br>
+            <a href="#men_shoes">Shoes</a>
+          </div>
+        </div>
+    </div>
+
+    <div class="brand-name"><a href="home.html">WalkFree</a></div>
+
+    <div class="right-icons">
+      <div class="icon search-icon" title="Search">
+        <i class="fa fa-search"></i>
+        <input class="search-input" placeholder="Search..." />
+      </div>
+
+      <div id="wishlistIcon" class="icon" title="Wishlist"><i class="fa fa-heart"></i></div>
+
+      <div id="cartIcon" class="icon" title="Cart" style="position:relative;">
+        <i class="fa fa-shopping-cart"></i>
+        <span id="cartBadge" class="cart-count-badge" style="display:none">0</span>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('.dropdown-topic').forEach(topic => {
+  topic.addEventListener('click', (e) => {
+    e.stopPropagation();
+
+    const parent = topic.closest('.dropdown');
+
+    // close other dropdowns
+    document.querySelectorAll('.dropdown').forEach(d => {
+      if(d !== parent) d.classList.remove('open');
+    });
+
+    // toggle current
+    parent.classList.toggle('open');
+  });
+});
+
+// close dropdown when clicking outside
+document.addEventListener('click', () => {
+  document.querySelectorAll('.dropdown')
+    .forEach(d => d.classList.remove('open'));
+});
+</script>
+
+  
+<!-- PAGE CONTENT -->
+<div class="container">
+
+  <!-- FORMALS -->
+  <section id="men_formals" class="section">
+    <div class="hero">
+      <img src="pictures/formals.webp" alt="Formals banner">
+    </div>
+    <h2>Formals</h2>
+
+    <div class="section3-product-container">
+      <!-- Example product cards (keep data attributes) -->
+      <div class="section3-product-card" data-product-id="formal1" data-product-name="Formal Shoe 1" data-product-price="999">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f1.webp" alt="Formal Shoe 1">
+        <div class="section3-product-info">
+          <div class="section3-price">₹999</div>
+          <div class="section3-sizes">
+            <span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span><span class="size-option">10</span>
+          </div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="formal2" data-product-name="Formal Shoe 2" data-product-price="799">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f2.webp" alt="Formal Shoe 2">
+        <div class="section3-product-info">
+          <div class="section3-price">₹799</div>
+          <div class="section3-sizes">
+            <span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span><span class="size-option">10</span>
+          </div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="formal3" data-product-name="Formal Shoe 3" data-product-price="699">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f3.webp" alt="Formal Shoe 3">
+        <div class="section3-product-info">
+          <div class="section3-price">₹699</div>
+          <div class="section3-sizes">
+            <span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span><span class="size-option">10</span>
+          </div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- add more cards as needed (formal4..formal6) -->
+      <div class="section3-product-card" data-product-id="formal4" data-product-name="Formal Shoe 4" data-product-price="999">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f4.webp" alt="Formal Shoe 4">
+        <div class="section3-product-info">
+          <div class="section3-price">₹999</div>
+          <div class="section3-sizes">
+            <span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span><span class="size-option">10</span>
+          </div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="formal5" data-product-name="Formal Shoe 5" data-product-price="799">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f5.webp" alt="Formal Shoe 5">
+        <div class="section3-product-info">
+          <div class="section3-price">₹799</div>
+          <div class="section3-sizes">
+            <span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span><span class="size-option">10</span>
+          </div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="formal6" data-product-name="Formal Shoe 6" data-product-price="699">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f6.webp" alt="Formal Shoe 6">
+        <div class="section3-product-info">
+          <div class="section3-price">₹699</div>
+          <div class="section3-sizes">
+            <span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span><span class="size-option">10</span>
+          </div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CASUALS -->
+  <section id="men_casuals" class="section">
+    <div class="hero">
+      <img src="pictures/casuals.webp" alt="Casuals banner">
+    </div>
+    <h2>Casuals</h2>
+
+    <div class="section3-product-container">
+      <div class="section3-product-card" data-product-id="casual1" data-product-name="Casual Shoe 1" data-product-price="999">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/F1.1.webp" alt="Casual 1">
+        <div class="section3-product-info">
+          <div class="section3-price">₹999</div>
+          <div class="section3-sizes"><span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="casual2" data-product-name="Casual Shoe 2" data-product-price="799">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/F1.2.webp" alt="Casual 2">
+        <div class="section3-product-info">
+          <div class="section3-price">₹799</div>
+          <div class="section3-sizes"><span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- add more casual cards as needed -->
+      <div class="section3-product-card" data-product-id="casual3" data-product-name="Casual Shoe 3" data-product-price="699">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/F1.3.webp" alt="Casual 3">
+        <div class="section3-product-info">
+          <div class="section3-price">₹699</div>
+          <div class="section3-sizes"><span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="casual4" data-product-name="Casual Shoe 4" data-product-price="999">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/F1.4.webp" alt="Casual 4">
+        <div class="section3-product-info">
+          <div class="section3-price">₹999</div>
+          <div class="section3-sizes"><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="casual5" data-product-name="Casual Shoe 5" data-product-price="799">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/F1.5.webp" alt="Casual 5">
+        <div class="section3-product-info">
+          <div class="section3-price">₹799</div>
+          <div class="section3-sizes"><span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="casual6" data-product-name="Casual Shoe 6" data-product-price="699">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/F1.6.webp" alt="Casual 6">
+        <div class="section3-product-info">
+          <div class="section3-price">₹699</div>
+          <div class="section3-sizes"><span class="size-option">6</span><span class="size-option">7</span><span class="size-option">8</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPORTS -->
+  <section id="men_sports" class="section">
+    <div class="hero"><img src="pictures/sports.webp" alt="Sports banner"></div>
+    <h2>Sports</h2>
+    <div class="section3-product-container">
+      <div class="section3-product-card" data-product-id="sport1" data-product-name="Sport Shoe 1" data-product-price="999">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f2.1.webp" alt="Sport 1">
+        <div class="section3-product-info">
+          <div class="section3-price">₹999</div>
+          <div class="section3-sizes"><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="sport2" data-product-name="Sport Shoe 2" data-product-price="799">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f2.2.webp" alt="Sport 2">
+        <div class="section3-product-info">
+          <div class="section3-price">₹799</div>
+          <div class="section3-sizes"><span class="size-option">7</span><span class="size-option">8</span><span class="size-option">9</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="sport3" data-product-name="Sport Shoe 3" data-product-price="699">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f2.3.webp" alt="Sport 3">
+        <div class="section3-product-info">
+          <div class="section3-price">₹699</div>
+          <div class="section3-sizes"><span class="size-option">7</span><span class="size-option">8</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="sport4" data-product-name="Sport Shoe 4" data-product-price="999">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f2.4.webp" alt="Sport 4">
+        <div class="section3-product-info">
+          <div class="section3-price">₹999</div>
+          <div class="section3-sizes"><span class="size-option">8</span><span class="size-option">9</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOES -->
+  <section id="men_shoes" class="section">
+    <div class="hero"><img src="pictures/shoes.webp" alt="Shoes banner"></div>
+    <h2>Shoes</h2>
+    <div class="section3-product-container">
+      <div class="section3-product-card" data-product-id="shoe1" data-product-name="Shoe 1" data-product-price="999">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f3.1.webp" alt="Shoe 1">
+        <div class="section3-product-info">
+          <div class="section3-price">₹999</div>
+          <div class="section3-sizes"><span class="size-option">6</span><span class="size-option">7</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="shoe2" data-product-name="Shoe 2" data-product-price="799">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f3.2.webp" alt="Shoe 2">
+        <div class="section3-product-info">
+          <div class="section3-price">₹799</div>
+          <div class="section3-sizes"><span class="size-option">7</span><span class="size-option">8</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="section3-product-card" data-product-id="shoe3" data-product-name="Shoe 3" data-product-price="699">
+        <span class="section3-wishlist">🤍</span>
+        <img src="pictures/f3.3.webp" alt="Shoe 3">
+        <div class="section3-product-info">
+          <div class="section3-price">₹699</div>
+          <div class="section3-sizes"><span class="size-option">8</span><span class="size-option">9</span></div>
+          <a href="#" class="section3-add-cart">Add to Cart</a>
+        </div>
+      </div>
+
+      <!-- add more as needed -->
+    </div>
+  </section>
+
+  
+</div>
+
+<!-- ========== SCRIPT ========== -->
+ 
+<script>
+/*
+Core features:
+- size selection
+- add to cart (localStorage)
+- wishlist toggle (localStorage)
+- cart count badge
+- navigate to wishlist.html & cart.html
+*/
+
+const CART_KEY = 'walkfree_cart_v1';
+const WISH_KEY = 'walkfree_wish_v1';
+
+function read(key){ try{ return JSON.parse(localStorage.getItem(key) || '[]'); }catch(e){ return []; } }
+function write(key, data){ localStorage.setItem(key, JSON.stringify(data)); }
+
+// CART BADGE
+function refreshCartBadge(){
+  const cart = read(CART_KEY);
+  const count = cart.reduce((s,i)=> s + (i.qty||1), 0);
+  const badge = document.getElementById('cartBadge');
+  if(count>0){ badge.style.display='flex'; badge.textContent = count; } else { badge.style.display='none'; }
+}
+
+// INITIALIZE hearts based on wishlist
+function refreshHearts(){
+  const wishes = read(WISH_KEY);
+  document.querySelectorAll('.section3-product-card').forEach(card=>{
+    const pid = card.dataset.productId;
+    const heart = card.querySelector('.section3-wishlist');
+    if(!pid || !heart) return;
+    if(wishes.some(w=>w.productId===pid)) { heart.classList.add('active'); heart.textContent='❤️'; }
+    else { heart.classList.remove('active'); heart.textContent='🤍'; }
+  });
+}
+
+// SIZE SELECTION & ADD TO CART & WISHLIST HANDLING
+document.querySelectorAll('.section3-product-card').forEach(card=>{
+  const pid = card.dataset.productId;
+  const pname = card.dataset.productName || card.querySelector('img')?.alt || 'Product';
+  const price = parseFloat(card.dataset.productPrice || card.querySelector('.section3-price')?.textContent.replace(/[^\d]/g,'')) || 0;
+
+  // sizes
+  let selectedSize = null;
+  card.querySelectorAll('.size-option').forEach(span=>{
+    span.addEventListener('click', ()=> {
+      card.querySelectorAll('.size-option').forEach(s=> s.classList.remove('size-selected'));
+      span.classList.add('size-selected');
+      selectedSize = span.textContent.trim();
+    });
+  });
+
+  // wishlist toggle
+  const heart = card.querySelector('.section3-wishlist');
+  if(heart){
+    heart.addEventListener('click', ()=>{
+      const wishes = read(WISH_KEY);
+      const exists = wishes.findIndex(w=>w.productId===pid);
+      if(exists>=0){
+        wishes.splice(exists,1);
+        heart.classList.remove('active'); heart.textContent='🤍';
+      } else {
+        wishes.push({ productId: pid, name: pname, price: price, imgSrc: card.querySelector('img')?.src || '' });
+        heart.classList.add('active'); heart.textContent='❤️';
+      }
+      write(WISH_KEY, wishes);
+    });
+  }
+
+  // add to cart
+  const addBtn = card.querySelector('.section3-add-cart');
+  if(addBtn){
+    addBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      if(!selectedSize){
+        alert('Please select a size first.');
+        return;
+      }
+      const cart = read(CART_KEY);
+      const idx = cart.findIndex(it => it.productId===pid && it.size===selectedSize);
+      if(idx>=0){
+        cart[idx].qty = (cart[idx].qty||1) + 1;
+      } else {
+        cart.push({
+          productId: pid,
+          name: pname,
+          price: price,
+          size: selectedSize,
+          qty: 1,
+          imgSrc: card.querySelector('img')?.src || ''
+        });
+      }
+      write(CART_KEY, cart);
+      refreshCartBadge();
+      // small feedback
+      addBtn.textContent = 'Added ✓';
+      setTimeout(()=> addBtn.textContent = 'Add to Cart', 1000);
+    });
+  }
+});
+
+// NAV ICONS
+document.getElementById('wishlistIcon').addEventListener('click', ()=> {
+  window.location.href = 'wishlist.html';
+});
+document.getElementById('cartIcon').addEventListener('click', ()=> {
+  window.location.href = 'cart.html';
+});
+
+// run on load
+document.addEventListener('DOMContentLoaded', ()=>{
+  refreshCartBadge();
+  refreshHearts();
+});
+</script>
+
+</body>
+<!-- footer  -->
+  <footer class="footer-container">
+    <div class="footer-liberty">
+      <h4>WALKFREE</h4>
+      <ul>
+        <li><a href="Men.html">Men</a></li>
+        <!-- <li><a href="Women.html">Women</a></li>
+        <li><a href="kids.html">Kids</a></li> -->
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-policies">
+      <h4>Policies</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Shipping Information</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-connect">
+      <h4>Connect with us</h4>
+      <p>Phone: +91-12345-67890</p>
+      <p>Email: <a href="mailto:walkfree@gmail.com">walkfree@gmail.com</a></p>
+      <p>Customer Care Timings:<br>
+      Monday — Friday (10:00 am — 1:30 pm & 2:30 pm — 5:00 pm)</p>
+    </div>
+
+    <div class="footer-subscribe">
+      <h4>Keep in touch</h4>
+      <p>Stay in the loop, with exclusive offers and product previews.</p>
+      
+      <p><strong>Follow us</strong></p>
+      <div class="footer-social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+</html>

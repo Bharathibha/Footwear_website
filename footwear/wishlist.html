@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Wishlist - WalkFree</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+body{font-family:Arial, sans-serif;margin:0;padding:18px;background:#fff}
+.header{display:flex;align-items:center;gap:12px}
+.header a{color:#8000ff;text-decoration:none}
+.wish-list{display:grid;gap:12px;max-width:1000px;margin-top:18px}
+.wish-card{display:flex;gap:12px;align-items:center;border:1px solid #eee;padding:12px;border-radius:8px}
+.wish-card img{width:90px;height:90px;object-fit:contain}
+.btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+.btn-primary{background:#8000ff;color:#fff}
+.btn-ghost{background:#f0f0f0}
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="Men.html">&larr; Back to shop</a>
+  <h2>My Wishlist</h2>
+</div>
+
+<div id="list" class="wish-list"></div>
+
+<script>
+const WISH_KEY='walkfree_wish_v1';
+const CART_KEY='walkfree_cart_v1';
+
+function read(key){ try{ return JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){ return []; } }
+function write(key,data){ localStorage.setItem(key, JSON.stringify(data)); }
+
+function render(){
+  const list = read(WISH_KEY);
+  const container = document.getElementById('list');
+  container.innerHTML = '';
+  if(list.length===0){ container.innerHTML = '<p>No items in wishlist.</p>'; return; }
+  list.forEach(item=>{
+    const el = document.createElement('div'); el.className='wish-card';
+    el.innerHTML = `
+      <img src="${item.imgSrc || 'pictures/placeholder.png'}" alt="${item.name}"/>
+      <div>
+        <strong>${item.name}</strong><div>₹${item.price}</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <button class="btn btn-ghost remove">Remove</button>
+        <button class="btn btn-primary move">Move to Cart</button>
+      </div>
+    `;
+    el.querySelector('.remove').addEventListener('click', ()=>{
+      let arr = read(WISH_KEY); arr = arr.filter(i=> i.productId !== item.productId); write(WISH_KEY, arr); render();
+    });
+    el.querySelector('.move').addEventListener('click', ()=>{
+      const size = prompt('Enter size to move to cart (e.g. 8):');
+      if(!size) return;
+      const cart = read(CART_KEY);
+      const exists = cart.findIndex(c=> c.productId===item.productId && c.size===size);
+      if(exists>=0) cart[exists].qty = (cart[exists].qty||1) + 1;
+      else cart.push({ productId: item.productId, name: item.name, price: item.price, size: size, qty:1, imgSrc: item.imgSrc });
+      write(CART_KEY, cart);
+      // remove from wishlist
+      let arr = read(WISH_KEY); arr = arr.filter(i=> i.productId !== item.productId); write(WISH_KEY, arr);
+      alert('Moved to cart');
+      render();
+    });
+    container.appendChild(el);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
